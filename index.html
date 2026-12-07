@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starter Grammar Homework: To Be, Have Got &amp; Plurals</title>
+    <style>
+        /* Design tokens: crisp light sage & slate palette */
+        :root {
+            --bg-page: #f5f7f5;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8faf9;
+            --bg-tint: #eef3f0;
+            --border-subtle: #dce4df;
+            --border-strong: #bac7bf;
+
+            --text-main: #17221d;
+            --text-muted: #52635b;
+
+            --sage-accent: #2c5e45;
+            --sage-bg: #e6f2ec;
+            --sage-border: #9bcbb2;
+
+            --slate-accent: #334e68;
+            --slate-bg: #edf2f7;
+            --slate-border: #bcccdc;
+
+            --warm-accent: #8a4b08;
+            --warm-bg: #fef4e6;
+            --warm-border: #f0c992;
+
+            --err-text: #992b2b;
+            --err-bg: #fdf0f0;
+            --err-border: #eab3b3;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top Header */
+        .topbar {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 0.7rem 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .topbar-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem;
+        }
+
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .level-tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            background-color: var(--sage-bg);
+            color: var(--sage-accent);
+        }
+
+        .brand-group h1 {
+            font-size: 1.08rem;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            color: var(--text-main);
+        }
+
+        .header-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-chip {
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 0.3rem 0.75rem;
+            border-radius: 0.6rem;
+            background-color: var(--bg-tint);
+            color: var(--sage-accent);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .score-chip {
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.3rem 0.75rem;
+            border-radius: 0.6rem;
+            background-color: var(--bg-card);
+            color: var(--text-muted);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .reset-btn {
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.32rem 0.75rem;
+            border-radius: 0.6rem;
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-strong);
+            cursor: pointer;
+        }
+
+        .reset-btn:hover {
+            background-color: var(--bg-tint);
+        }
+
+        /* Main Single-Situation Workspace */
+        .workspace {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0.85rem 1.25rem;
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .situation-card {
+            background-color: var(--bg-card);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 1.15rem;
+            padding: 1.25rem 1.5rem;
+            box-shadow: 0 2px 8px rgba(23, 34, 29, 0.03);
+        }
+
+        .card-top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .situation-counter {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .focus-badge {
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            border: 1px solid transparent;
+        }
+
+        .focus-badge.to-be {
+            background-color: var(--slate-bg);
+            color: var(--slate-accent);
+            border-color: var(--slate-border);
+        }
+
+        .focus-badge.have-got {
+            background-color: var(--sage-bg);
+            color: var(--sage-accent);
+            border-color: var(--sage-border);
+        }
+
+        .focus-badge.plurals {
+            background-color: var(--warm-bg);
+            color: var(--warm-accent);
+            border-color: var(--warm-border);
+        }
+
+        /* Story Box */
+        .story-box {
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-subtle);
+            border-radius: 0.85rem;
+            padding: 0.85rem 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .story-person {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--sage-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.25rem;
+        }
+
+        .story-text {
+            font-size: clamp(1rem, 1.45vw, 1.15rem);
+            color: var(--text-main);
+            font-weight: 450;
+        }
+
+        /* Two-Column Interactive Area on Desktop */
+        .interactive-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 0.95fr;
+            gap: 1rem;
+            align-items: start;
+        }
+
+        @media (max-width: 860px) {
+            .interactive-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            border: 1px solid var(--border-subtle);
+            border-radius: 0.9rem;
+            padding: 0.95rem 1.05rem;
+            background-color: #ffffff;
+        }
+
+        .panel-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .check-question {
+            font-size: 1.04rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.65rem;
+        }
+
+        .choices-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .choice-btn {
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 600;
+            padding: 0.48rem 0.9rem;
+            border-radius: 0.65rem;
+            border: 1.5px solid var(--border-strong);
+            background-color: var(--bg-subtle);
+            color: var(--text-main);
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .choice-btn:hover:not(:disabled) {
+            background-color: var(--bg-tint);
+            border-color: var(--sage-accent);
+        }
+
+        .choice-btn:disabled {
+            cursor: default;
+        }
+
+        .choice-btn.is-right {
+            background-color: var(--sage-bg);
+            border-color: var(--sage-accent);
+            color: var(--sage-accent);
+        }
+
+        .choice-btn.is-wrong {
+            background-color: var(--err-bg);
+            border-color: var(--err-border);
+            color: var(--err-text);
+        }
+
+        .choice-btn.is-muted {
+            opacity: 0.58;
+        }
+
+        /* Follow-up "Why?" Block */
+        .why-block {
+            margin-top: 0.55rem;
+            padding-top: 0.7rem;
+            border-top: 1px dashed var(--border-subtle);
+        }
+
+        .why-question {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .why-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .why-btn {
+            width: 100%;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 500;
+            padding: 0.52rem 0.8rem;
+            border-radius: 0.65rem;
+            border: 1.5px solid var(--border-subtle);
+            background-color: var(--bg-subtle);
+            color: var(--text-main);
+            cursor: pointer;
+            text-align: left;
+            line-height: 1.38;
+        }
+
+        .why-btn:hover:not(:disabled) {
+            background-color: var(--bg-tint);
+            border-color: var(--border-strong);
+        }
+
+        .why-btn:disabled {
+            cursor: default;
+        }
+
+        .why-btn.is-right {
+            background-color: var(--sage-bg);
+            border-color: var(--sage-accent);
+            color: var(--sage-accent);
+            font-weight: 600;
+        }
+
+        .why-btn.is-wrong {
+            background-color: var(--err-bg);
+            border-color: var(--err-border);
+            color: var(--err-text);
+        }
+
+        .why-btn.is-muted {
+            opacity: 0.58;
+        }
+
+        /* Grammar Spot Mini-Check */
+        .grammar-prompt {
+            font-size: 0.96rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 0.65rem;
+            line-height: 1.45;
+        }
+
+        .blank-slot {
+            display: inline-block;
+            min-width: 4.5rem;
+            text-align: center;
+            padding: 0.05rem 0.5rem;
+            border-bottom: 2px solid var(--sage-accent);
+            background-color: var(--sage-bg);
+            color: var(--sage-accent);
+            border-radius: 0.35rem 0.35rem 0 0;
+            font-weight: 700;
+        }
+
+        .grammar-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.42rem;
+        }
+
+        /* Instant Feedback Note */
+        .mini-feedback {
+            margin-top: 0.65rem;
+            padding: 0.55rem 0.75rem;
+            border-radius: 0.6rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            line-height: 1.38;
+        }
+
+        .mini-feedback.ok {
+            background-color: var(--sage-bg);
+            color: var(--sage-accent);
+            border: 1px solid var(--sage-border);
+        }
+
+        .mini-feedback.no {
+            background-color: var(--err-bg);
+            color: var(--err-text);
+            border: 1px solid var(--err-border);
+        }
+
+        .choice-btn:focus-visible,
+        .why-btn:focus-visible,
+        .nav-arrow-btn:focus-visible,
+        .step-pill:focus-visible,
+        .reset-btn:focus-visible {
+            outline: 2px solid var(--sage-accent);
+            outline-offset: 2px;
+        }
+
+        /* Completion Strip */
+        .complete-banner {
+            margin-top: 0.7rem;
+            background-color: var(--sage-bg);
+            border: 1.5px solid var(--sage-border);
+            border-radius: 0.85rem;
+            padding: 0.65rem 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            color: var(--sage-accent);
+            font-size: 0.9rem;
+        }
+
+        /* Bottom Arrow Navigation */
+        .bottom-nav {
+            background-color: var(--bg-card);
+            border-top: 1px solid var(--border-subtle);
+            padding: 0.7rem 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .bottom-nav-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem;
+        }
+
+        .nav-arrow-btn {
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            padding: 0.5rem 1rem;
+            border-radius: 0.7rem;
+            border: 1.5px solid var(--border-strong);
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .nav-arrow-btn.next-btn {
+            background-color: var(--sage-accent);
+            border-color: var(--sage-accent);
+            color: #ffffff;
+        }
+
+        .nav-arrow-btn.next-btn:hover:not(:disabled) {
+            background-color: #214935;
+        }
+
+        .nav-arrow-btn:hover:not(:disabled):not(.next-btn) {
+            background-color: var(--bg-tint);
+        }
+
+        .nav-arrow-btn:disabled {
+            opacity: 0.38;
+            cursor: not-allowed;
+        }
+
+        .step-pills {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.32rem;
+        }
+
+        .step-pill {
+            font-family: inherit;
+            width: 2.05rem;
+            height: 2.05rem;
+            border-radius: 0.58rem;
+            border: 1.5px solid var(--border-subtle);
+            background-color: var(--bg-subtle);
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .step-pill.done {
+            background-color: var(--sage-bg);
+            border-color: var(--sage-border);
+            color: var(--sage-accent);
+        }
+
+        .step-pill.current {
+            background-color: var(--sage-accent);
+            border-color: var(--sage-accent);
+            color: #ffffff;
+        }
+
+        @media (max-width: 640px) {
+            .topbar, .workspace, .bottom-nav {
+                padding-left: 0.9rem;
+                padding-right: 0.9rem;
+            }
+            .situation-card {
+                padding: 1rem;
+            }
+            .step-pills {
+                order: 3;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand-group">
+                <span class="level-tag">Starter · A0/A1</span>
+                <h1>English Homework: To Be, Have Got &amp; Plurals</h1>
+            </div>
+
+            <div class="header-meta">
+                <span id="situation-chip" class="status-chip">Situation 1 / 10</span>
+                <span id="points-chip" class="score-chip">Points: 0 / 30</span>
+                <button id="reset-btn" class="reset-btn" type="button">Reset</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Single-Situation Screen -->
+    <main class="workspace">
+        <section id="situation-card" class="situation-card" aria-live="polite"></section>
+
+        <div id="complete-banner" class="complete-banner" style="display: none;">
+            <div>
+                <strong>Homework Complete!</strong> You finished all 10 situations. Use the arrows below to check your answers or click Reset.
+            </div>
+            <button id="banner-reset-btn" class="reset-btn" type="button">Start Again</button>
+        </div>
+    </main>
+
+    <!-- Bottom Arrow Navigation -->
+    <footer class="bottom-nav">
+        <div class="bottom-nav-inner">
+            <button id="prev-btn" class="nav-arrow-btn" type="button" aria-label="Previous situation">
+                <span>← Previous</span>
+            </button>
+
+            <div id="step-pills" class="step-pills" role="navigation" aria-label="Situation 1 to 10"></div>
+
+            <button id="next-btn" class="nav-arrow-btn next-btn" type="button" aria-label="Next situation">
+                <span>Next →</span>
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        // 10 diverse Starter (A0/A1) situations covering TO BE, HAVE GOT / HAS GOT, and SINGULAR / PLURAL
+        const situations = [
+            {
+                id: 1,
+                focusKey: "have-got",
+                focusLabel: "HAVE GOT / HAS GOT",
+                person: "Sarah · 20 · New Phone",
+                story: "This is Sarah. She is twenty. She has got a new iPhone. She hasn't got any problems today. Are her friends busy? No, they aren't. Is she happy?",
+                checkQuestion: "Is Sarah happy?",
+                answerOptions: [
+                    { text: "Yes, she is.", correct: true },
+                    { text: "No, she isn't.", correct: false }
+                ],
+                answerFeedbackRight: "Yes, she is! Sarah is twenty and she is happy.",
+                answerFeedbackWrong: "Look at the story: she has got a new phone and no problems today.",
+                whyQuestion: "Why?",
+                whyOptions: [
+                    { text: "Because she has got a new iPhone and she hasn't got any problems.", correct: true },
+                    { text: "Because she hasn't got a phone and she is busy.", correct: false },
+                    { text: "Because her friends isn't happy.", correct: false }
+                ],
+                whyRightNote: "She has got a new iPhone and hasn't got any problems.",
+                whyWrongNote: "Check the sentences about Sarah's phone and problems.",
+                grammarBefore: "She ",
+                grammarAfter: " a new iPhone, and she hasn't got any problems.",
+                grammarOptions: [
+                    { text: "has got", correct: true },
+                    { text: "have got", correct: false },
+                    { text: "is got", correct: false }
+                ],
+                grammarRightNote: "Use 'has got' with she / he / it.",
+                grammarWrongNote: "With 'She', use 'has got'."
+            },
+            {
+                id: 2,
+                focusKey: "plurals",
+                focusLabel: "SINGULAR & PLURAL",
+                person: "Leo · Camping Trip",
+                story: "Leo is in the forest. He has got a knife, a small box, two potatoes, and three dry leaves for the fire. Are there any mice here? No, there aren't. Has he got a heavy table? No, he hasn't.",
+                checkQuestion: "Are these good items for Leo's camping fire?",
+                answerOptions: [
+                    { text: "Yes, they are.", correct: true },
+                    { text: "No, they aren't.", correct: false }
+                ],
+                answerFeedbackRight: "Yes, they are! He has got potatoes and dry leaves.",
+                answerFeedbackWrong: "Look at what he has got for the fire: two potatoes and three dry leaves.",
+                whyQuestion: "Why?",
+                whyOptions: [
+                    { text: "Because he has got two potatoes and three dry leaves.", correct: true },
+                    { text: "Because he has got two potatos and three leafs.", correct: false },
+                    { text: "Because he hasn't got a knife or a box.", correct: false }
+                ],
+                whyRightNote: "Plural forms: potatoes (-o → -oes) and leaves (-f → -ves).",
+                whyWrongNote: "Watch the plural spellings: potatoes and leaves.",
+                grammarBefore: "He has got two ",
+                grammarAfter: " and three dry leaves.",
+                grammarOptions: [
+                    { text: "potatoes", correct: true },
+                    { text: "potatos", correct: false },
+                    { text: "potato", correct: false }
+                ],
+                grammarRightNote: "'Potato' ends in -o, so the plural is 'potatoes'.",
+                grammarWrongNote: "Two means plural: 'potatoes'."
+            },
+            {
+                id: 3,
+                focusKey: "to-be",
+                focusLabel: "TO BE",
+                person: "Maya · School Morning",
+                story: "Maya is a student. Today she isn't late for school. Her classroom isn't cold, and her teacher is very kind. Are Maya's books on the table? Yes, they are.",
+                checkQuestion: "Is Maya late for school today?",
+                answerOptions: [
+                    { text: "No, she isn't.", correct: true },
+                    { text: "Yes, she is.", correct: false }
+                ],
+                answerFeedbackRight: "No, she isn't! Today she isn't late.",
+                answerFeedbackWrong: "Read carefully: 'Today she isn't late for school.'",
+                whyQuestion: "Why?",
+                whyOptions: [
+                    { text: "Because she isn't late today and her teacher is kind.", correct: true },
+                    { text: "Because her classroom aren't cold.", correct: false },
+                    { text: "Because she am late for school.", correct: false }
+                ],
+                whyRightNote: "'She isn't late' and 'her teacher is kind' use 'to be' correctly.",
+                whyWrongNote: "Check the story and the form of 'to be' with 'she'.",
+                grammarBefore: "Today Maya ",
+                grammarAfter: " late for school.",
+                grammarOptions: [
+                    { text: "isn't", correct: true },
+                    { text: "aren't", correct: false },
+                    { text: "don't be", correct: false }
+                ],
+                grammarRightNote: "Use 'isn't' (is not) with Maya / she.",
+                grammarWrongNote: "With singular 'Maya', use 'isn't'."
+            },
+            {
+                id: 4,
+                focusKey: "have-got",
+                focusLabel: "HAVE GOT / HAS GOT",
+                person: "Tom · Saturday at Home",
+                story: "Tom is at home on Saturday. He has got a big dog and a quiet room. He hasn't got any homework today. Has he got a brother? No, he hasn't. Is his room noisy? No, it isn't.",
+                checkQuestion: "Has Tom got a quiet room?",
+                answerOptions: [
+                    { text: "Yes, he has.", correct: true },
+                    { text: "No, he hasn't.", correct: false }
+                ],
+                answerFeedbackRight: "Yes, he has! His room isn't noisy.",
+                answerFeedbackWrong: "Look at the second sentence: 'He has got a big dog and a quiet room.'",
+                whyQuestion: "Why?",
+                whyOptions: [
+                    { text: "Because he has got a quiet room and he hasn't got homework today.", correct: true },
+                    { text: "Because he have got a quiet room and a brother.", correct: false },
+                    { text: "Because his room are very noisy.", correct: false }
+                ],
+                whyRightNote: "Tom has got a quiet room and hasn't got homework today.",
+                whyWrongNote: "Check who has got what in Tom's story.",
+                grammarBefore: "He ",
+                grammarAfter: " any homework today.",
+                grammarOptions: [
+                    { text: "hasn't got", correct: true },
+                    { text: "haven't got", correct: false },
+                    { text: "isn't got", correct: false }
+                ],
+                grammarRightNote: "Negative with 'he': 'hasn't got'.",
+                grammarWrongNote: "For 'he' in the negative, use 'hasn't got'."
+            },
+            {
+                id: 5,
+                focusKey: "plurals",
+                focusLabel: "SINGULAR & PLURAL",
+                person: "Elena · Family & Park",
+                story: "Elena is in the park with her family. There are two children, three men, and four women near the lake. There is one goose and one sheep on the grass. Are there any buses in the park? No, there aren't.",
+                checkQuestion: "Are there many people in the park with Elena?",
+                answerOptions: [
+                    { text: "Yes, there are.", correct: true },
+                    { text: "No, there aren't.", correct: false }
+                ],
+                answerFeedbackRight: "Yes, there are! There are children, men, and women.",
+                answerFeedbackWrong: "Count the people in the story: two children, three men, and four women.",
+                whyQuestion: "Why?",
+                whyOptions: [
+                    { text: "Because there are two children, three men, and four women.", correct: true },
+                    { text: "Because there are two childs, three mans, and four womans.", correct: false },
+                    { text: "Because there are many buses in the park.", correct: false }
+                ],
+                whyRightNote: "Irregular plurals: child → children, man → men, woman → women.",
+                whyWrongNote: "Remember irregular plurals: children, men, women.",
+                grammarBefore: "There are three ",
+                grammarAfter: " and four women near the lake.",
+                grammarOptions: [
+                    { text: "men", correct: true },
+                    { text: "mans", correct: false },
+                    { text: "man", correct: false }
+                ],
+                grammarRightNote: "The plural of 'man' is 'men'.",
+                grammarWrongNote: "Plural of 'man' is irregular: 'men'."
+            },
+            {
+                id: 6,
+                focusKey: "to-be",
+                focusLabel: "TO BE",
+                person: "Omar · New City",
+                story: "Omar is new in London. He isn't from here. His flat is small, and his neighbors aren't rude. Are they friendly? Yes, they are. Is Omar sad? No, he isn't.",
+                checkQuestion: "Is Omar sad in his new city?",
+                answerOptions: [
+                    { text: "No, he isn't.", correct: true },
+                    { text: "Yes, he is.", correct: false }
+                ],
+                answerFeedbackRight: "No, he isn't! His neighbors are friendly and he isn't sad.",
+                answerFeedbackWrong: "Look at the end of the story: 'Is Omar sad? No, he isn't.'",
+                whyQuestion: "Why?",
+                whyOptions: [
+                    { text: "Because his neighbors are friendly and he isn't sad.", correct: true },
+                    { text: "Because his neighbors is rude and he am sad.", correct: false },
+                    { text: "Because he are from London.", correct: false }
+                ],
+                whyRightNote: "'Neighbors are friendly' and 'he isn't sad' match the story.",
+                whyWrongNote: "Check the forms of 'to be' and the story details.",
+                grammarBefore: "His neighbors ",
+                grammarAfter: " friendly.",
+                grammarOptions: [
+                    { text: "are", correct: true },
+                    { text: "is", correct: false },
+                    { text: "am", correct: false }
+                ],
+                grammarRightNote: "Plural subject 'His neighbors' takes 'are'.",
+                grammarWrongNote: "'Neighbors' is plural, so use 'are'."
+            },
+            {
+                id: 7,
+                focusKey: "have-got",
+                focusLabel: "HAVE GOT / HAS GOT",
+                person: "Chloe · Art & Music",
+                story: "Chloe has got a red brush, a blue dress, and an old radio. She hasn't got a car. Have her parents got a garden? Yes, they have. Has Chloe got a radio? Yes, she has.",
+                checkQuestion: "Has Chloe got a radio?",
+                answerOptions: [
+                    { text: "Yes, she has.", correct: true },
+                    { text: "No, she hasn't.", correct: false }
+                ],
+                answerFeedbackRight: "Yes, she has! She has got an old radio.",
+                answerFeedbackWrong: "Check the first sentence: Chloe has got a brush, a dress, and an old radio.",
+                whyQuestion: "Why?",
+                whyOptions: [
+                    { text: "Because she has got an old radio, though she hasn't got a car.", correct: true },
+                    { text: "Because she have got an old radio and a car.", correct: false },
+                    { text: "Because she hasn't got a brush or a dress.", correct: false }
+                ],
+                whyRightNote: "She has got an old radio, and she hasn't got a car.",
+                whyWrongNote: "Check what Chloe has got and hasn't got.",
+                grammarBefore: "She ",
+                grammarAfter: " a car.",
+                grammarOptions: [
+                    { text: "hasn't got", correct: true },
+                    { text: "haven't got", correct: false },
+                    { text: "aren't got", correct: false }
+                ],
+                grammarRightNote: "With 'She', use 'hasn't got' for negative possession.",
+                grammarWrongNote: "'She' takes 'hasn't got'."
+            },
+            {
+                id: 8,
+                focusKey: "plurals",
+                focusLabel: "SINGULAR & PLURAL",
+                person: "David · Morning Routine",
+                story: "David is ready for work. He has got clean teeth, two watches, and three boxes in his bag. There is one bus at the stop. Are there two buses? No, there is only one.",
+                checkQuestion: "Is David ready for his day?",
+                answerOptions: [
+                    { text: "Yes, he is.", correct: true },
+                    { text: "No, he isn't.", correct: false }
+                ],
+                answerFeedbackRight: "Yes, he is! David is ready for work.",
+                answerFeedbackWrong: "Look at the first sentence: 'David is ready for work.'",
+                whyQuestion: "Why?",
+                whyOptions: [
+                    { text: "Because he has got clean teeth, two watches, and three boxes.", correct: true },
+                    { text: "Because he has got two watchs and three boxs.", correct: false },
+                    { text: "Because he hasn't got any watches or boxes.", correct: false }
+                ],
+                whyRightNote: "Nouns ending in -ch and -x take -es in plural: watches, boxes.",
+                whyWrongNote: "Words ending in -ch and -x add -es: watches, boxes.",
+                grammarBefore: "He has got three ",
+                grammarAfter: " in his bag.",
+                grammarOptions: [
+                    { text: "boxes", correct: true },
+                    { text: "boxs", correct: false },
+                    { text: "boxies", correct: false }
+                ],
+                grammarRightNote: "'Box' ends in -x, so the plural is 'boxes'.",
+                grammarWrongNote: "Nouns ending in -x add -es: 'boxes'."
+            },
+            {
+                id: 9,
+                focusKey: "to-be",
+                focusLabel: "TO BE",
+                person: "Nina & Sam · Sunday Afternoon",
+                story: "Nina and Sam are twins. They aren't at school today. They are at home with their grandparents. Am I in their house? No, you aren't. Are Nina and Sam tired? No, they aren't.",
+                checkQuestion: "Are Nina and Sam at school today?",
+                answerOptions: [
+                    { text: "No, they aren't.", correct: true },
+                    { text: "Yes, they are.", correct: false }
+                ],
+                answerFeedbackRight: "No, they aren't! Today they are at home.",
+                answerFeedbackWrong: "Read the second sentence: 'They aren't at school today.'",
+                whyQuestion: "Why?",
+                whyOptions: [
+                    { text: "Because they aren't at school today; they are at home.", correct: true },
+                    { text: "Because they isn't at home today.", correct: false },
+                    { text: "Because they am at school today.", correct: false }
+                ],
+                whyRightNote: "'They aren't at school' and 'they are at home' use 'are/aren't'.",
+                whyWrongNote: "With 'they', use 'are' or 'aren't'.",
+                grammarBefore: "Nina and Sam ",
+                grammarAfter: " at home with their grandparents.",
+                grammarOptions: [
+                    { text: "are", correct: true },
+                    { text: "is", correct: false },
+                    { text: "am", correct: false }
+                ],
+                grammarRightNote: "'Nina and Sam' (they) take 'are'.",
+                grammarWrongNote: "Two people ('they') use 'are'."
+            },
+            {
+                id: 10,
+                focusKey: "have-got",
+                focusLabel: "HAVE GOT / HAS GOT",
+                person: "Sam · Evening Walk",
+                story: "Sam is on a walk with his cousin. They have got a nice map and a warm coat. Sam hasn't got an umbrella, but the sky isn't dark. Have they got a map? Yes, they have.",
+                checkQuestion: "Have Sam and his cousin got a map?",
+                answerOptions: [
+                    { text: "Yes, they have.", correct: true },
+                    { text: "No, they haven't.", correct: false }
+                ],
+                answerFeedbackRight: "Yes, they have! They have got a nice map.",
+                answerFeedbackWrong: "Look at the story: 'They have got a nice map and a warm coat.'",
+                whyQuestion: "Why?",
+                whyOptions: [
+                    { text: "Because they have got a nice map, even though Sam hasn't got an umbrella.", correct: true },
+                    { text: "Because they has got a map and an umbrella.", correct: false },
+                    { text: "Because they haven't got a map or a coat.", correct: false }
+                ],
+                whyRightNote: "They have got a map; Sam hasn't got an umbrella.",
+                whyWrongNote: "Check 'have got' with 'they' and 'hasn't got' with 'Sam'.",
+                grammarBefore: "Sam ",
+                grammarAfter: " an umbrella, but the sky isn't dark.",
+                grammarOptions: [
+                    { text: "hasn't got", correct: true },
+                    { text: "haven't got", correct: false },
+                    { text: "aren't got", correct: false }
+                ],
+                grammarRightNote: "'Sam' is singular (he), so use 'hasn't got'.",
+                grammarWrongNote: "Singular 'Sam' takes 'hasn't got'."
+            }
+        ];
+
+        // Student state for each situation:
+        // ansIdx: null or option index
+        // whyIdx: null or option index
+        // gramIdx: null or option index
+        function createInitialAnswers() {
+            return situations.map(() => ({
+                ansIdx: null,
+                whyIdx: null,
+                gramIdx: null
+            }));
+        }
+
+        let currentIndex = 0;
+        let answers = createInitialAnswers();
+
+        const cardEl = document.getElementById("situation-card");
+        const situationChip = document.getElementById("situation-chip");
+        const pointsChip = document.getElementById("points-chip");
+        const completeBanner = document.getElementById("complete-banner");
+        const prevBtn = document.getElementById("prev-btn");
+        const nextBtn = document.getElementById("next-btn");
+        const stepPillsEl = document.getElementById("step-pills");
+        const resetBtn = document.getElementById("reset-btn");
+        const bannerResetBtn = document.getElementById("banner-reset-btn");
+
+        function computeStats() {
+            let points = 0;
+            let completedSituations = 0;
+
+            answers.forEach((a, idx) => {
+                const s = situations[idx];
+                let doneCount = 0;
+                if (a.ansIdx !== null) {
+                    doneCount++;
+                    if (s.answerOptions[a.ansIdx].correct) points++;
+                }
+                if (a.whyIdx !== null) {
+                    doneCount++;
+                    if (s.whyOptions[a.whyIdx].correct) points++;
+                }
+                if (a.gramIdx !== null) {
+                    doneCount++;
+                    if (s.grammarOptions[a.gramIdx].correct) points++;
+                }
+                if (doneCount === 3) {
+                    completedSituations++;
+                }
+            });
+
+            return { points, completedSituations };
+        }
+
+        function render() {
+            const s = situations[currentIndex];
+            const a = answers[currentIndex];
+            const { points, completedSituations } = computeStats();
+
+            situationChip.textContent = `Situation ${currentIndex + 1} / ${situations.length}`;
+            pointsChip.textContent = `Points: ${points} / 30`;
+            completeBanner.style.display = completedSituations === situations.length ? "flex" : "none";
+
+            // Step 1: Yes/No check buttons
+            const ansAnswered = a.ansIdx !== null;
+            const ansCorrect = ansAnswered && s.answerOptions[a.ansIdx].correct;
+
+            const ansButtonsHTML = s.answerOptions.map((opt, idx) => {
+                let cls = "choice-btn";
+                if (ansAnswered) {
+                    if (opt.correct) {
+                        cls += " is-right";
+                    } else if (idx === a.ansIdx) {
+                        cls += " is-wrong";
+                    } else {
+                        cls += " is-muted";
+                    }
+                }
+                return `
+                    <button type="button"
+                        class="${cls}"
+                        data-part="ans"
+                        data-idx="${idx}"
+                        ${ansAnswered ? "disabled" : ""}>
+                        ${opt.text}
+                    </button>
+                `;
+            }).join("");
+
+            let ansFeedbackHTML = "";
+            if (ansAnswered) {
+                ansFeedbackHTML = `
+                    <div class="mini-feedback ${ansCorrect ? "ok" : "no"}">
+                        ${ansCorrect ? "✓ " + s.answerFeedbackRight : "! " + s.answerFeedbackWrong}
+                    </div>
+                `;
+            }
+
+            // Step 2: Follow-up "Why?" choices (shown once step 1 is answered)
+            const whyAnswered = a.whyIdx !== null;
+            const whyCorrect = whyAnswered && s.whyOptions[a.whyIdx].correct;
+
+            const whyButtonsHTML = s.whyOptions.map((opt, idx) => {
+                let cls = "why-btn";
+                if (whyAnswered) {
+                    if (opt.correct) {
+                        cls += " is-right";
+                    } else if (idx === a.whyIdx) {
+                        cls += " is-wrong";
+                    } else {
+                        cls += " is-muted";
+                    }
+                }
+                return `
+                    <button type="button"
+                        class="${cls}"
+                        data-part="why"
+                        data-idx="${idx}"
+                        ${whyAnswered ? "disabled" : ""}>
+                        ${opt.text}
+                    </button>
+                `;
+            }).join("");
+
+            let whyFeedbackHTML = "";
+            if (whyAnswered) {
+                whyFeedbackHTML = `
+                    <div class="mini-feedback ${whyCorrect ? "ok" : "no"}">
+                        ${whyCorrect ? "✓ " + s.whyRightNote : "! " + s.whyWrongNote}
+                    </div>
+                `;
+            }
+
+            const whySectionHTML = ansAnswered ? `
+                <div class="why-block">
+                    <div class="why-question">${s.whyQuestion}</div>
+                    <div class="why-list">${whyButtonsHTML}</div>
+                    ${whyFeedbackHTML}
+                </div>
+            ` : "";
+
+            // Grammar Spot Mini-Check (always accessible on the card)
+            const gramAnswered = a.gramIdx !== null;
+            const gramCorrect = gramAnswered && s.grammarOptions[a.gramIdx].correct;
+            const slotText = gramAnswered ? s.grammarOptions[a.gramIdx].text : "______";
+
+            const gramButtonsHTML = s.grammarOptions.map((opt, idx) => {
+                let cls = "why-btn";
+                if (gramAnswered) {
+                    if (opt.correct) {
+                        cls += " is-right";
+                    } else if (idx === a.gramIdx) {
+                        cls += " is-wrong";
+                    } else {
+                        cls += " is-muted";
+                    }
+                }
+                return `
+                    <button type="button"
+                        class="${cls}"
+                        data-part="gram"
+                        data-idx="${idx}"
+                        ${gramAnswered ? "disabled" : ""}>
+                        ${opt.text}
+                    </button>
+                `;
+            }).join("");
+
+            let gramFeedbackHTML = "";
+            if (gramAnswered) {
+                gramFeedbackHTML = `
+                    <div class="mini-feedback ${gramCorrect ? "ok" : "no"}">
+                        ${gramCorrect ? "✓ " + s.grammarRightNote : "! " + s.grammarWrongNote}
+                    </div>
+                `;
+            }
+
+            cardEl.innerHTML = `
+                <div class="card-top-bar">
+                    <span class="situation-counter">Situation ${s.id} of ${situations.length}</span>
+                    <span class="focus-badge ${s.focusKey}">${s.focusLabel}</span>
+                </div>
+
+                <div class="story-box">
+                    <div class="story-person">${s.person}</div>
+                    <p class="story-text">${s.story}</p>
+                </div>
+
+                <div class="interactive-grid">
+                    <div class="panel">
+                        <div class="panel-title">Comprehension Check</div>
+                        <div class="check-question">${s.checkQuestion}</div>
+                        <div class="choices-row">${ansButtonsHTML}</div>
+                        ${ansFeedbackHTML}
+                        ${whySectionHTML}
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-title">Check Your Grammar</div>
+                        <p class="grammar-prompt">
+                            ${s.grammarBefore}<span class="blank-slot">${slotText}</span>${s.grammarAfter}
+                        </p>
+                        <div class="grammar-options">${gramButtonsHTML}</div>
+                        ${gramFeedbackHTML}
+                    </div>
+                </div>
+            `;
+
+            // Update bottom navigation arrows & pills
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === situations.length - 1;
+
+            stepPillsEl.innerHTML = situations.map((item, idx) => {
+                const st = answers[idx];
+                const isDone = st.ansIdx !== null && st.whyIdx !== null && st.gramIdx !== null;
+                const isCurr = idx === currentIndex;
+                const classes = ["step-pill"];
+                if (isDone) classes.push("done");
+                if (isCurr) classes.push("current");
+                return `
+                    <button type="button"
+                        class="${classes.join(" ")}"
+                        data-step="${idx}"
+                        aria-label="Go to situation ${item.id}">
+                        ${item.id}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        // Handle clicks on answer, why, and grammar buttons
+        cardEl.addEventListener("click", (e) => {
+            const btn = e.target.closest("button[data-part]");
+            if (!btn || btn.disabled) return;
+
+            const part = btn.dataset.part;
+            const idx = Number(btn.dataset.idx);
+            const cur = answers[currentIndex];
+
+            if (part === "ans" && cur.ansIdx === null) {
+                cur.ansIdx = idx;
+            } else if (part === "why" && cur.whyIdx === null) {
+                cur.whyIdx = idx;
+            } else if (part === "gram" && cur.gramIdx === null) {
+                cur.gramIdx = idx;
+            }
+            render();
+        });
+
+        // Navigation controls
+        prevBtn.addEventListener("click", () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                render();
+            }
+        });
+
+        nextBtn.addEventListener("click", () => {
+            if (currentIndex < situations.length - 1) {
+                currentIndex++;
+                render();
+            }
+        });
+
+        stepPillsEl.addEventListener("click", (e) => {
+            const pill = e.target.closest(".step-pill");
+            if (!pill) return;
+            currentIndex = Number(pill.dataset.step);
+            render();
+        });
+
+        function resetHomework() {
+            answers = createInitialAnswers();
+            currentIndex = 0;
+            render();
+        }
+
+        resetBtn.addEventListener("click", resetHomework);
+        bannerResetBtn.addEventListener("click", resetHomework);
+
+        // Support Left / Right arrow keys for smooth navigation
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowLeft" && currentIndex > 0) {
+                currentIndex--;
+                render();
+            } else if (e.key === "ArrowRight" && currentIndex < situations.length - 1) {
+                currentIndex++;
+                render();
+            }
+        });
+
+        // Initial render
+        render();
+    </script>
+</body>
+</html>
